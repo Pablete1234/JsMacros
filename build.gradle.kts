@@ -34,9 +34,15 @@ repositories {
     mavenCentral()
 }
 
+val implementationClasspath by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+    extendsFrom(configurations.implementation.get())
+}
+
 val core by sourceSets.creating {
-    compileClasspath += configurations.implementation.get()
-    runtimeClasspath += configurations.implementation.get()
+    compileClasspath += implementationClasspath
+    runtimeClasspath += implementationClasspath
 }
 
 val client by sourceSets.creating {
@@ -87,10 +93,6 @@ unimined.minecraft(fabric) {
     }
 }
 
-
-configurations.implementation.configure {
-    isCanBeResolved = true
-}
 
 val minecraftLibraries by configurations.getting
 val jsmacrosExtensionInclude by configurations.creating

@@ -25,6 +25,10 @@ dependencies {
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.8.1")
 }
 
+tasks.test {
+    failOnNoDiscoveredTests = false
+}
+
 java {
     sourceCompatibility = JavaVersion.toVersion(rootProject.libs.versions.java.get().toInt())
     targetCompatibility = JavaVersion.toVersion(rootProject.libs.versions.java.get().toInt())
